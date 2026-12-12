@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { ArrowDown, Download, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { siteConfig } from '@/config/site';
-import { ease } from '@/lib/motion';
+import { ease, entranceDelay } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
 import { SplitText } from '@/components/motion/split-text';
 import { LocalClock } from '@/components/local-clock';
 import { Marquee } from '@/components/motion/marquee';
+import { FloatingShapes } from '@/components/motion/floating-shapes';
 
 const ticker = ['Open to work', 'CSE Student', 'Web apps', 'Games', 'TypeScript', 'Next.js', 'Dhaka, BD'];
 
@@ -16,13 +17,14 @@ export function Hero() {
   const pop = (delay: number) => ({
     initial: { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.25, ease, delay },
+    transition: { duration: 0.5, ease, delay: delay + entranceDelay() },
   });
 
   return (
-    <section className="relative isolate overflow-hidden ">
+    <section className="relative isolate overflow-hidden">
+      <FloatingShapes variant="hero" />
 
-      <div className="container flex min-h-[calc(100svh-4rem-3.5rem)] flex-col justify-between gap-10 py-8 md:py-12">
+      <div className="container relative z-10 flex min-h-[calc(100svh-4rem-3.5rem)] flex-col justify-between gap-10 py-8 md:py-12">
         <motion.div {...pop(0.05)} className="flex flex-wrap items-center gap-3">
           {siteConfig.availability && (
             <span className="inline-flex items-center gap-2 rounded-full border-[3px] border-foreground bg-secondary px-4 py-1.5 font-sans text-xs font-bold text-secondary-foreground shadow-hard-sm sm:text-sm">
@@ -37,10 +39,10 @@ export function Hero() {
 
         <h1 className="font-display text-[clamp(3rem,13.5vw,12rem)] leading-[0.82] tracking-[-0.03em]">
           <span className="block w-fit -rotate-2 rounded-[22px] border-[3px] border-foreground bg-primary px-[0.14em] pb-[0.04em] text-primary-foreground shadow-hard-lg">
-            <SplitText text={siteConfig.firstName} delay={0.1} className="block" />
+            <SplitText by="char" text={siteConfig.firstName} delay={0.1} className="block" />
           </span>
           <span className="mt-[0.1em] block w-fit rotate-1 rounded-[22px] border-[3px] border-foreground bg-accent px-[0.14em] pb-[0.04em] text-accent-foreground shadow-hard-lg">
-            <SplitText text={siteConfig.lastName} delay={0.25} className="block" />
+            <SplitText by="char" text={siteConfig.lastName} delay={0.3} className="block" />
           </span>
         </h1>
 

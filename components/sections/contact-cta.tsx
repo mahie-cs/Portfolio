@@ -18,7 +18,6 @@ export function ContactCta() {
             I am looking for a software engineering internship role. If you have an opening, or a project that could use another pair of hands, send me a message.
           </p>
           <Link
-            data-shake
             href={siteConfig.links.email}
             className="mt-8 block w-fit max-w-full break-all rounded-2xl border-[3px] border-black bg-primary px-4 py-3 font-display text-lg text-black shadow-[6px_6px_0_0_#111] hover-hard hover:bg-white sm:text-3xl md:text-4xl"
           >

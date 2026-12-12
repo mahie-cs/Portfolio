@@ -10,7 +10,7 @@ import { Icons } from './icons';
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/90 py-3 backdrop-blur-sm">
+    <header className="vt-header sticky top-0 z-50 w-full bg-background/90 py-3 backdrop-blur-sm">
       <div className="container-wrapper">
         <div className="container">
           <div className="flex h-14 w-full flex-nowrap items-center justify-between gap-2 lg:gap-3 overflow-hidden rounded-full border-[3px] border-foreground bg-card px-3.5 sm:px-5 shadow-hard-sm">

@@ -6,14 +6,13 @@ import 'lenis/dist/lenis.css';
 import './globals.css';
 
 import { siteConfig, META_THEME_COLORS } from '@/config/site';
-import { fontDisplay, fontMono, fontSans } from '@/lib/fonts';
+import { fontDisplay, fontSans } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LenisProvider } from '@/components/providers/lenis-provider';
 import { MotionProvider } from '@/components/providers/motion-provider';
 import { ScrollProgress } from '@/components/motion/scroll-progress';
-import { AsciiBackground } from '@/components/ascii-background';
-import { ScreenShake } from '@/components/screen-shake';
+import { PageTransition } from '@/components/page-transition';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { Toaster } from '@/components/ui/sonner';
@@ -38,17 +37,22 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: META_THEME_COLORS.light };
 
+const PAGE_THEME_SCRIPT = "document.documentElement.dataset.page=location.pathname.split('/')[1]||'home'";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID;
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn('min-h-svh bg-background font-sans antialiased', fontSans.variable, fontMono.variable, fontDisplay.variable)}>
+    <html lang="en" data-page="home" suppressHydrationWarning>
+      <head>
+        {/* Sets the page colour before first paint so there is no flash of the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: PAGE_THEME_SCRIPT }} />
+      </head>
+      <body className={cn('min-h-svh bg-background font-sans antialiased', fontSans.variable, fontDisplay.variable)}>
         <ThemeProvider attribute="class" defaultTheme="light" disableTransitionOnChange enableColorScheme>
           <MotionProvider>
             <LenisProvider>
               <ScrollProgress />
-              <AsciiBackground />
-              <ScreenShake />
+              <PageTransition />
               <div vaul-drawer-wrapper="" className="relative flex min-h-svh flex-col">
                 <SiteHeader />
                 <main className="flex flex-1 flex-col">{children}</main>

@@ -4,7 +4,7 @@ Personal developer portfolio website of MD. Montasir Rahman Mahie. Built with Ne
 
 ## Overview
 
-This repository contains the source code for my portfolio website. It features a neo-brutalist design (thick outlines, hard shadows, pastel blocks), an interactive ASCII background, screen shake on button clicks, smooth motion animations, live GitHub statistics integration, showcase pages for key software projects, and interactive contact functionality.
+This repository contains the source code for my portfolio website. It features a neo-brutalist design (thick outlines, hard shadows, pastel blocks), a different colour for every page, a clip-reveal page transition, floating parallax shapes, spring-based motion, live GitHub statistics integration, showcase pages for key software projects, and interactive contact functionality.
 
 ## Featured Projects
 
@@ -20,6 +20,12 @@ This repository contains the source code for my portfolio website. It features a
 - **Animations**: Framer Motion
 - **Icons and UI**: Lucide React, Radix UI primitives
 - **Data Integration**: GitHub REST API for live statistics
+
+## Animation
+
+- **Page transition**: the old page slides up and away while the new page opens from the centre of the screen. It uses the browser View Transitions API (`components/page-transition.tsx`, CSS in `app/globals.css`). Browsers without it, and visitors who prefer reduced motion, get a normal instant navigation.
+- **Page colours**: each page has its own palette, defined as `[data-page="..."]` blocks in `app/globals.css`. Add a page and give it a block to give it a colour.
+- **Entrances**: the hero name pops in letter by letter, page titles wipe open, cards and shapes use springs, and the header nav pill glides between links. Shared timing lives in `lib/motion.ts`.
 
 ## Project Structure
 

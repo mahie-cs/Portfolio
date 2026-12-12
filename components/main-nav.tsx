@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { mainNav } from '@/config/docs';
 import { siteConfig } from '@/config/site';
@@ -39,14 +40,19 @@ export function MainNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                'relative shrink-0 whitespace-nowrap rounded-full border-2 px-2 py-0.5 font-sans text-xs font-bold lg:px-3 lg:py-1 lg:text-sm',
+                'relative shrink-0 whitespace-nowrap rounded-full border-2 border-transparent px-2 py-0.5 font-sans text-xs font-bold transition-colors lg:px-3 lg:py-1 lg:text-sm',
                 isSecondary ? 'hidden xl:inline-block' : 'inline-block',
-                active
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-transparent hover:border-foreground hover:bg-secondary hover:text-secondary-foreground'
+                active ? 'text-background' : 'hover:border-foreground hover:bg-secondary hover:text-secondary-foreground'
               )}
             >
-              {item.title}
+              {active && (
+                <motion.span
+                  layoutId="main-nav-pill"
+                  className="absolute inset-0 rounded-full bg-foreground"
+                  transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                />
+              )}
+              <span className="relative">{item.title}</span>
             </Link>
           );
         })}

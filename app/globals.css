@@ -10,7 +10,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -48,7 +47,8 @@
 
 :root {
   --radius: 1rem;
-  --background: #e5e5e5;
+  --base-bg: #e6e5e1;
+  --tint: 17%;
   --foreground: #111111;
   --card: #ffffff;
   --card-foreground: #111111;
@@ -58,7 +58,7 @@
   --primary-foreground: #111111;
   --secondary: #6fe3c1;
   --secondary-foreground: #111111;
-  --muted: #f0e6cc;
+  --muted: color-mix(in oklab, var(--primary) 22%, #ffffff);
   --muted-foreground: #3d3d3d;
   --accent: #ff8fab;
   --accent-foreground: #111111;
@@ -73,7 +73,8 @@
 }
 
 .dark {
-  --background: #17171f;
+  --base-bg: #15151c;
+  --tint: 11%;
   --foreground: #f6f1e3;
   --card: #24242f;
   --card-foreground: #f6f1e3;
@@ -83,7 +84,7 @@
   --primary-foreground: #111111;
   --secondary: #6fe3c1;
   --secondary-foreground: #111111;
-  --muted: #2e2e3b;
+  --muted: color-mix(in oklab, var(--primary) 14%, #24242f);
   --muted-foreground: #c5c0b0;
   --accent: #ff8fab;
   --accent-foreground: #111111;
@@ -96,6 +97,23 @@
   --ring: #7aa8ff;
   --shadow-color: #f6f1e3;
 }
+
+/* The page background is the page's own accent, heavily diluted. */
+:root,
+.dark {
+  --background: color-mix(in oklab, var(--primary) var(--tint), var(--base-bg));
+}
+
+/* ───────────── Page colours ─────────────
+   Each page overrides three accents. The key is the first URL segment
+   (see config/page-themes.ts). The values above are the Home palette. */
+[data-page="about"]       { --primary: #ff8fab; --secondary: #ffd93d; --accent: #7aa8ff; }
+[data-page="projects"]    { --primary: #7aa8ff; --secondary: #ffd93d; --accent: #ff8fab; }
+[data-page="skills-tools"]{ --primary: #6fe3c1; --secondary: #ff9f5a; --accent: #c9a6ff; }
+[data-page="career"]      { --primary: #ff9f5a; --secondary: #6fe3c1; --accent: #ffd93d; }
+[data-page="education"]   { --primary: #c9a6ff; --secondary: #ff8fab; --accent: #6fe3c1; }
+[data-page="stats"]       { --primary: #b8f35a; --secondary: #7aa8ff; --accent: #ff9f5a; }
+[data-page="contact"]     { --primary: #ff6b5e; --secondary: #5ce1e6; --accent: #ffd93d; }
 
 @layer base {
   * {
@@ -203,23 +221,44 @@
   @keyframes blink { to { visibility: hidden; } }
 }
 
-/* Screen shake, fired from <ScreenShake /> on button clicks. */
-@keyframes shake {
-  0%, 100% { transform: none; }
-  12% { transform: translate(var(--sx), var(--sy)); }
-  28% { transform: translate(calc(var(--sx) * -0.85), calc(var(--sy) * -0.6)); }
-  44% { transform: translate(calc(var(--sx) * 0.65), calc(var(--sy) * 0.85)); }
-  60% { transform: translate(calc(var(--sx) * -0.4), calc(var(--sy) * -0.35)); }
-  80% { transform: translate(calc(var(--sx) * 0.18), calc(var(--sy) * 0.18)); }
+/* ───────────── Page transition (View Transitions API) ─────────────
+   Old page rises away; new page opens from the centre of the screen.
+   Driven by <PageTransition /> in components/page-transition.tsx. */
+::view-transition {
+  /* Shows through as the old page leaves: the new page's accent colour. */
+  background: var(--primary);
 }
-body.shake [vaul-drawer-wrapper],
-body.shake #ascii-bg {
-  animation: shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.9s;
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
 }
+::view-transition-old(root) {
+  animation-name: vt-old;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  z-index: 1;
+}
+::view-transition-new(root) {
+  animation-name: vt-new;
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+@keyframes vt-old {
+  to { transform: translateY(-100%); }
+}
+@keyframes vt-new {
+  from { clip-path: inset(50% 50% 50% 50% round 3rem); transform: scale(0.9); }
+  to   { clip-path: inset(0% 0% 0% 0% round 0rem); transform: scale(1); }
+}
+/* The header stays put and just changes colour. */
+.vt-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 10; animation-duration: 0.5s; }
+::view-transition-old(site-header),
+::view-transition-new(site-header) { height: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
-  body.shake [vaul-drawer-wrapper],
-  body.shake #ascii-bg { animation: none; }
   .animate-marquee,
   .animate-marquee-reverse,
   .cursor-block::after {
