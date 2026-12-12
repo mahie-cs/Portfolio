@@ -70,8 +70,9 @@ export function PageTransition() {
       const url = new URL(a.href, location.href);
       if (url.origin !== location.origin || url.pathname === location.pathname) return;
       if (!canAnimate()) return;
+      // preventDefault stops Next's own navigation; we deliberately do NOT stop
+      // propagation so the link's own onClick (e.g. closing the mobile menu) still runs.
       e.preventDefault();
-      e.stopPropagation();
       go?.(url.pathname + url.search + url.hash);
     };
 
