@@ -24,7 +24,7 @@ export function Hero() {
     <section className="relative isolate overflow-hidden">
       <FloatingShapes variant="hero" />
 
-      <div className="container relative z-10 flex min-h-[calc(100svh-4rem-3.5rem)] flex-col justify-between gap-10 py-8 md:py-12">
+      <div className="container relative z-10 flex flex-col gap-7 py-6 md:min-h-[calc(100svh-4rem-3.5rem)] md:justify-between md:gap-10 md:py-12">
         <motion.div {...pop(0.05)} className="flex flex-wrap items-center gap-3">
           {siteConfig.availability && (
             <span className="inline-flex items-center gap-2 rounded-full border-[3px] border-foreground bg-secondary px-4 py-1.5 font-sans text-xs font-bold text-secondary-foreground shadow-hard-sm sm:text-sm">
@@ -37,7 +37,7 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <h1 className="font-display text-[clamp(3rem,13.5vw,12rem)] leading-[0.82] tracking-[-0.03em]">
+        <h1 className="font-display text-[clamp(3rem,18.5vw,12rem)] md:text-[clamp(3rem,13.5vw,12rem)] leading-[0.82] tracking-[-0.03em]">
           <span className="block w-fit -rotate-2 rounded-[22px] border-[3px] border-foreground bg-primary px-[0.14em] pb-[0.04em] text-primary-foreground shadow-hard-lg">
             <SplitText by="char" text={siteConfig.firstName} delay={0.1} className="block" />
           </span>

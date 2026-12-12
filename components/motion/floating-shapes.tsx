@@ -49,6 +49,7 @@ function FloatingShape({
 
   return (
     <motion.div className={cn('absolute', shape.at)} style={{ x: px, y, width: shape.size, height: shape.size }}>
+      <div className="size-full max-sm:scale-[0.6]">
       <motion.div
         className="size-full"
         initial={{ scale: 0, rotate: -120 }}
@@ -67,22 +68,23 @@ function FloatingShape({
           <Svg kind={shape.kind} color={shape.color} />
         </motion.div>
       </motion.div>
+      </div>
     </motion.div>
   );
 }
 
 const SETS: Record<'hero' | 'page', Shape[]> = {
   hero: [
-    { kind: 'burst', color: 'var(--secondary)', size: 150, at: 'right-[6%] top-[6%] hidden sm:block', depth: 1, spin: true },
-    { kind: 'circle', color: 'var(--lilac)', size: 84, at: 'right-[30%] top-[46%] hidden md:block', depth: 0.6 },
-    { kind: 'plus', color: 'var(--orange)', size: 72, at: 'right-[10%] top-[54%]', depth: 0.9 },
-    { kind: 'triangle', color: 'var(--blue)', size: 68, at: 'right-[3%] top-[30%] hidden lg:block', depth: 0.5 },
+    { kind: 'burst', color: 'var(--secondary)', size: 150, at: 'right-[3%] top-[1%] sm:right-[6%] sm:top-[6%]', depth: 1, spin: true },
+    { kind: 'circle', color: 'var(--lilac)', size: 84, at: 'right-[4%] top-[34%] md:right-[30%] md:top-[46%]', depth: 0.6 },
+    { kind: 'plus', color: 'var(--orange)', size: 72, at: 'hidden sm:block sm:right-[10%] sm:top-[54%]', depth: 0.9 },
+    { kind: 'triangle', color: 'var(--blue)', size: 68, at: 'right-[30%] top-[39%] sm:right-[3%] sm:top-[30%] hidden min-[420px]:block', depth: 0.5 },
     { kind: 'squiggle', color: 'var(--accent)', size: 110, at: 'right-[22%] top-[14%] hidden lg:block', depth: 0.7 },
   ],
   page: [
     { kind: 'burst', color: 'var(--secondary)', size: 84, at: 'right-[4%] top-0', depth: 0.8, spin: true },
-    { kind: 'circle', color: 'var(--accent)', size: 46, at: 'right-[20%] top-[55%]', depth: 0.5 },
-    { kind: 'plus', color: 'var(--blue)', size: 44, at: 'right-[2%] top-[62%]', depth: 0.9 },
+    { kind: 'circle', color: 'var(--accent)', size: 46, at: 'hidden sm:block sm:right-[20%] sm:top-[55%]', depth: 0.5 },
+    { kind: 'plus', color: 'var(--blue)', size: 44, at: 'hidden sm:block sm:right-[2%] sm:top-[62%]', depth: 0.9 },
   ],
 };
 
